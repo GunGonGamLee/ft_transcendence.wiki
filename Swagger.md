@@ -11,8 +11,11 @@ python manage.py runserver
 (접속 예시 화면)
 <img width="735" alt="스크린샷 2024-01-11 오후 2 50 19" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/a4864bfd-f53a-440b-a265-7f87512b7921">
 
+## Execute
+(추후 업데이트 예정)
+
 ## Request
-(추후 추가 예정)
+(추후 업데이트 예정)
 
 ## Response
 <img width="694" alt="스크린샷 2024-01-11 오후 2 52 02" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/c07763c4-7eb2-4fb2-b75b-087568a5aa5e">
