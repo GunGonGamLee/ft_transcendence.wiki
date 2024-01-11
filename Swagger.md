@@ -29,3 +29,7 @@ python manage.py runserver
 4. HTTP header의 내용
 
 # Swagger 작성법
+## 앱 폴더에 `urls.py` 작성
+## 앱 폴더에 `schema` 디렉토리 추가
+## `[app]/schema/responses.py`, `[app]/schema/requests.py` 작성
+## `[app]/views.py` 작성
