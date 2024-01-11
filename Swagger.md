@@ -29,7 +29,86 @@ python manage.py runserver
 4. HTTP header의 내용
 
 # Swagger 작성법
-## 앱 폴더에 `urls.py` 작성
 ## 앱 폴더에 `schema` 디렉토리 추가
-## `[app]/schema/responses.py`, `[app]/schema/requests.py` 작성
+앱 폴더에 `schema` 디렉토리를 추가한다.
+
+## `[app]/schema/requests.py`, `[app]/schema/responses.py` 작성
+위에서 추가한 디렉토리인 `schema` 밑에 각각 HTTP Request와 HTTP Response를 정의할 `requests.py` 파일과 `responses.py`를 작성한다.
+
+### `[app]/schema/requests.py` 작성 방법
+(추후 업데이트 예정)
+
+### `[app]/schema/response.py` 작성 방법
+```python
+common_login_response_schema = {
+    302: openapi.Response(
+        description="Change description",
+        headers={
+            ...
+        },
+        schema=openapi.Schema(
+            ...
+        ),
+        examples={
+            ...
+        }
+    )
+}
+```
+
+- 스키마는 딕셔너리 형태로 정의한다.
+- 가장 바깥에는 HTTP 상태 코드(`302`)와 그에 맞는 Response 스키마(`openapi.Response()`)를 정의한다.
+- `openapi.Response()`
+  - `description`: 응답에 대한 설명.
+  - `headers`: HTTP Response header.
+  - `schema`: 응답의 구조. 응답이 어떤 `type`을 갖고 어떤 값으로 반환되는지를 정의한다. 기본값(`default`) 또한 정의할 수 있다.
+  - `examples`: `schema`에 대한 구체적인 예시로, 실제 값이 `schema`에 정의된 형식에 맞게 어떤 식으로 표현될 지를 적는다.
+
 ## `[app]/views.py` 작성
+```python
+# login/views.py
+from rest_framework.views import APIView
+from drf_yasg.utils import swagger_auto_schema
+
+
+class GoogleLoginView(APIView):
+    @swagger_auto_schema(
+        tags=...,
+        operation_summary=...,
+        operation_description=...,
+        responses=...,
+    )
+    def get(self, request):
+        ...
+```
+
+- `APIView`를 상속받는 뷰 클래스를 생성한다.
+- HTTP 메서드(GET, POST, DELETE, ...)에 해당하는 함수를 정의한다. (`def get(self, request)`)
+- 그 함수 바로 위에 `@swagger_auto_schema()` 데코레이터를 이용하여 API에 대해 자세한 내용을 작성한다.
+  - `tags`: API의 태그
+  - `operation_summary`: API에 대한 요약
+  - `operation_description`: API에 대한 자세한 설명
+  - `responses`: Response 스키마([app]/schema/responses.py에 정의한 것)
+  - `requests`: Request 스키마([app]/schema/requests.py에 정의한 것)
+
+## 앱 폴더에 `urls.py` 작성
+Swagger를 작성하고자 하는 앱 폴더에 `urls.py`를 만들고 아래와 같이 작성한다.
+
+```python
+from django.urls import path
+from .views import GoogleLoginView
+
+urlpatterns = [
+    path('google/', GoogleLoginView.as_view(), name="google_login")
+]
+```
+- `path()`에 `google/`이라는 경로로 리소스 요청이 들어오면, `GoogleLoginView`로 라우팅하도록 설정한다.
+
+## 프로젝트 폴더(`src`)의 `urlpatterns`에 `[app]/urls.py` 매핑
+```python
+urlpatterns = [
+    path('login/', include('login.urls')),
+]
+```
+`urlpatterns`에 `path()`를 지정해준다. 이때 `path`의 경로는 앱의 리소스 경로가 아닌, 앱 자체의 경로를 입력한다. 예시로 `login` 앱의 `google` 리소스의 경로가 `login/google`이라면 `login/`을 입력한다.
+
