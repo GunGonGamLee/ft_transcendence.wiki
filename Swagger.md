@@ -1,6 +1,6 @@
 # Swagger 보는 방법
 ## 실행
-0. requirements 업데이트
+0. [가상환경 업데이트](https://github.com/GunGonGamLee/ft_transcendence/wiki/%EB%B0%B1%EC%97%94%EB%93%9C#%EB%B0%B1%EC%97%94%EB%93%9C-%EC%8B%A4%ED%96%89-%EB%B0%A9%EB%B2%95)
 1. 터미널에서 ft_trascendence 폴더에서 아래 명령어 실행
 
 ```
