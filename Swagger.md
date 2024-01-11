@@ -27,3 +27,5 @@ python manage.py runserver
 3. 응답 값의 예시. Example Value의 경우 실제 데이터 형식(application/json)에 맞는 예시로 보여주고, Model의 경우 schema를 보여줌(각 어트리뷰트별 자료형이나 예시 등등)
 
 4. HTTP header의 내용
+
+# Swagger 작성법
