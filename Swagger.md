@@ -115,5 +115,22 @@ urlpatterns = [
 # Swagger를 이용한 테스트
 ## jwt 토큰이 필요한 경우
 ### 1. 주소창에 백엔드 로그인 API 호출
-### 2. callback url 확인
-### 3. `/verificate-code` API 테스트
+<img width="1125" alt="스크린샷 2024-02-08 오후 4 04 26" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/309a58d4-639c-4f74-97b8-eaf2e0c32748">
+
+### 2. 로그인 수행
+<img width="451" alt="스크린샷 2024-02-08 오후 4 05 28" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/c87ccc47-8597-4a37-8868-0f0f74231988">
+
+<img width="1512" alt="스크린샷 2024-02-08 오후 4 07 39" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/ffa1fb1c-a2a2-4e00-96bd-cf8ffac8acda">
+
+로그인 후 해당화면이 보이고 url에 `token` 쿼리 스트링과 쿠키에 저장된 `jwt` 토큰이 보인다면 성공
+
+### 3.
+ `/verificate-code` API 테스트
+
+<img width="1512" alt="스크린샷 2024-02-08 오후 4 11 27" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/33cf1d3b-1265-44aa-bfc5-b619c791c1af">
+
+swagger에서 해당 API execute
+
+<img width="752" alt="스크린샷 2024-02-08 오후 4 12 01" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/d9b29fdb-9ff4-486d-952e-099b7b265336">
+
+200이 반환되었다면 성공
