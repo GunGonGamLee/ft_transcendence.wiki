@@ -112,3 +112,8 @@ urlpatterns = [
 ```
 `urlpatterns`에 `path()`를 지정해준다. 이때 `path`의 경로는 앱의 리소스 경로가 아닌, 앱 자체의 경로를 입력한다. 예시로 `login` 앱의 `google` 리소스의 경로가 `login/google`이라면 `login/`을 입력한다.
 
+# Swagger를 이용한 테스트
+## jwt 토큰이 필요한 경우
+### 1. 주소창에 백엔드 로그인 API 호출
+### 2. callback url 확인
+### 3. `/verificate-code` API 테스트
