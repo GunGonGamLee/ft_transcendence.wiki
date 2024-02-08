@@ -12,7 +12,7 @@ python manage.py runserver
 <img width="735" alt="스크린샷 2024-01-11 오후 2 50 19" src="https://github.com/GunGonGamLee/ft_transcendence/assets/50291995/a4864bfd-f53a-440b-a265-7f87512b7921">
 
 ## Execute
-(추후 업데이트 예정)
+- [로그인](https://github.com/GunGonGamLee/ft_transcendence/wiki/Swagger#jwt-%ED%86%A0%ED%81%B0%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C-%EA%B2%BD%EC%9A%B0)
 
 ## Request
 (추후 업데이트 예정)
